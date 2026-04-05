@@ -47,6 +47,17 @@ class SinglyLinkedList:
             current = current.next
         return False
 
+    def reverse(self):
+        """Reverse the linked list in-place. O(n) time, O(1) space."""
+        prev = None
+        current = self.head
+        while current:
+            next_node = current.next  # Store next node
+            current.next = prev       # Reverse the link
+            prev = current             # Move prev to current
+            current = next_node       # Move current to next
+        self.head = prev
+
     def display(self):
         """Return a string representation of the list."""
         elements = []
@@ -63,12 +74,17 @@ if __name__ == "__main__":
     ll.append(20)
     ll.append(30)
     print(f"List: {ll.display()}")
-    print(f"Searching for 20: {ll.search(20)}")
+    
+    print("Reversing list...")
+    ll.reverse()
+    print(f"Reversed: {ll.display()}")
+    
+    print("Searching for 20: {ll.search(20)}")
     
     print("Deleting 20...")
     ll.delete(20)
     print(f"List after deleting 20: {ll.display()}")
     
-    print("Deleting 10 (head)...")
-    ll.delete(10)
-    print(f"List after deleting 10: {ll.display()}")
+    print("Deleting 30 (new head)...")
+    ll.delete(30)
+    print(f"List after deleting 30: {ll.display()}")

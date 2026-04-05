@@ -34,9 +34,29 @@ def test_delete():
     # Delete non-existent
     assert ll.delete(40) == False
 
+def test_reverse():
+    ll = SinglyLinkedList()
+    ll.append(1)
+    ll.append(2)
+    ll.append(3)
+    ll.reverse()
+    assert ll.display() == "3 -> 2 -> 1 -> None"
+    
+    # Reverse empty list
+    empty_ll = SinglyLinkedList()
+    empty_ll.reverse()
+    assert empty_ll.display() == " -> None"
+    
+    # Reverse single element list
+    single_ll = SinglyLinkedList()
+    single_ll.append(100)
+    single_ll.reverse()
+    assert single_ll.display() == "100 -> None"
+
 if __name__ == "__main__":
     # Running basic assertions if pytest isn't used
     test_append()
     test_search()
     test_delete()
+    test_reverse()
     print("All tests passed!")
