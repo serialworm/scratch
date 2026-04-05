@@ -44,6 +44,44 @@ class BinarySearchTree:
             return self._search_recursive(current.left, key)
         return self._search_recursive(current.right, key)
 
+    def delete(self, key):
+        """Remove a key from the BST."""
+        self.root = self._delete_recursive(self.root, key)
+
+    def _delete_recursive(self, current, key):
+        """Helper to recursively delete a key and return the new root of the subtree."""
+        if current is None:
+            return current
+
+        if key < current.key:
+            current.left = self._delete_recursive(current.left, key)
+        elif key > current.key:
+            current.right = self._delete_recursive(current.right, key)
+        else:
+            # Found the node to delete!
+            
+            # Case 1 & 2: No child or only one child
+            if current.left is None:
+                return current.right
+            elif current.right is None:
+                return current.left
+            
+            # Case 3: Two children
+            # Find the in-order successor (smallest in the right subtree)
+            successor = self._min_value_node(current.right)
+            current.key = successor.key
+            # Delete the successor node
+            current.right = self._delete_recursive(current.right, successor.key)
+        
+        return current
+
+    def _min_value_node(self, node):
+        """Helper to find the node with the minimum value in a given subtree."""
+        current = node
+        while current.left is not None:
+            current = current.left
+        return current
+
     def inorder_traversal(self):
         """Perform an in-order traversal and return a list of keys (sorted)."""
         elements = []
@@ -63,6 +101,16 @@ if __name__ == "__main__":
     for v in values:
         bst.insert(v)
     
-    print(f"In-order Traversal (Sorted): {bst.inorder_traversal()}")
-    print(f"Searching for 40: {'Found' if bst.search(40) else 'Not Found'}")
-    print(f"Searching for 100: {'Found' if bst.search(100) else 'Not Found'}")
+    print(f"Initial: {bst.inorder_traversal()}")
+    
+    print("Deleting 20 (Leaf)...")
+    bst.delete(20)
+    print(f"After 20: {bst.inorder_traversal()}")
+    
+    print("Deleting 30 (One child)...")
+    bst.delete(30)
+    print(f"After 30: {bst.inorder_traversal()}")
+    
+    print("Deleting 50 (Root/Two children)...")
+    bst.delete(50)
+    print(f"After 50: {bst.inorder_traversal()}")
